@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Cuisine Blog</title>
+  </head>
+  <body>
+    <h1>Published Cuisine Posts</h1>
+
+    {% for cuisine in cuisines %}
+    <h2>
+      <a href="{{ cuisine.get_absolute_url }}"> {{ cuisine.name }} </a>
+    </h2>
+    <p>{{ cuisine.desc|truncatewords:20 }}</p>
+    <hr />
+    {% empty %}
+    <p>No cuisine posts available.</p>
+    {% endfor %}
+  </body>
+</html>
